@@ -6,6 +6,7 @@ Which repositories make up [CobogOS](https://github.com/cobogos/cobogos), and at
 |---|---|
 | `default.xml` | The system: LineageOS, CobogOS's own repositories, and the forks |
 | `lineage-24.0.lock.xml` | Every repository of LineageOS 24.0 at one exact commit. Generated, never edited. |
+| `tools/` | The tests: `python3 -m unittest discover tools` |
 
 ## How it works
 
