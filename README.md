@@ -1,11 +1,24 @@
 # manifest
 
-Which repositories make up CobogOS, and at which version.
+Which repositories make up [CobogOS](https://github.com/cobogos/cobogos), and at which version. A system is built from more than 1,200 repositories; [`repo`](https://gerrit.googlesource.com/git-repo/), the tool Android itself uses, reads this one and downloads them all to the right places.
 
 | File | Holds |
 |---|---|
 | `default.xml` | The system: LineageOS, CobogOS's own repositories, and the forks |
 | `lineage-24.0.lock.xml` | Every repository of LineageOS 24.0 at one exact commit. Generated, never edited. |
+
+## How it works
+
+`default.xml` includes the lock file, then adds what is ours:
+
+| Repository | Goes to | Is |
+|---|---|---|
+| `cobogos` | `cobogos/` | The project's own code |
+| `vendor_cobogos` | `vendor/cobogos/` | What turns LineageOS into CobogOS |
+
+LineageOS is locked to commits so that anyone gets the tree that was tested, and not whatever is newest that day.
+
+A `copyfile` line puts a file of `vendor_cobogos` into a directory of LineageOS. The file is called `.find-ignore`, and tells the build not to read that directory, because `vendor_cobogos` has its own version of what is in it.
 
 ## Getting the source
 
@@ -16,10 +29,32 @@ repo sync -c -j4 --no-tags
 
 It takes about 130 GB, and a build needs as much again. How to build it is in [vendor_cobogos](https://github.com/cobogos/vendor_cobogos).
 
-## Moving to a newer LineageOS
+## How to change something
 
-The weekly rebase follows the branch of LineageOS, not this lock. When it passes on the emulator, the lock is written again from that tree:
+**Adding a repository of ours.** Add a `project` line to `default.xml`, with `remote="cobogos"` and the path it goes to, and a row to the table above.
+
+**Adding a fork.** A fork is the last resort, for when no overlay in `vendor_cobogos` reaches what has to change.
+
+1. Fork the LineageOS repository into the organization, keeping its name.
+2. In `default.xml`, after the `include`, take the original out and put ours in its place:
+
+   ```xml
+   <remove-project name="LineageOS/android_packages_apps_Example" />
+   <project name="android_packages_apps_Example" path="packages/apps/Example" remote="cobogos" />
+   ```
+
+3. Each patch is one commit whose subject starts with `CobogOS:`, on top of the LineageOS branch, so it can be counted and carried to the next version.
+
+**Moving to a newer LineageOS.** The weekly rebase follows the branch of LineageOS, not this lock. When it passes on the emulator, the lock is written again from that tree:
 
 ```sh
 repo manifest -r -o lineage-24.0.lock.xml
 ```
+
+## Contributing
+
+The rules are those of [cobogos](https://github.com/cobogos/cobogos/blob/main/CONTRIBUTING.md), and so are the ones for [documentation](https://github.com/cobogos/cobogos/blob/main/docs/documentation.md) and for [reporting a security problem](https://github.com/cobogos/cobogos/blob/main/SECURITY.md).
+
+## License
+
+[Apache 2.0](./LICENSE). Each repository it names has its own license.
