@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: The CobogOS contributors
+     SPDX-License-Identifier: Apache-2.0 -->
+<manifest>
+  <!-- LineageOS, each repository at the exact commit CobogOS was built and tested with. -->
+  <include name="lineage-24.0.lock.xml" />
+
+  <remote name="cobogos" fetch="https://github.com/cobogos" revision="refs/heads/main" />
+
+  <project name="cobogos" path="cobogos" remote="cobogos" />
+  <project name="vendor_cobogos" path="vendor/cobogos" remote="cobogos" />
+
+  <!-- Each fork goes here, as a remove-project of the LineageOS repository and a project of ours. -->
+</manifest>
