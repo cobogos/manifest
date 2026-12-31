@@ -28,7 +28,7 @@ repo init -u https://github.com/cobogos/manifest -b main --depth=1 --no-clone-bu
 repo sync -c -j4 --no-tags
 ```
 
-It takes about 130 GB, and a build needs as much again. How to build it is in [vendor_cobogos](https://github.com/cobogos/vendor_cobogos).
+It takes about 130 GB, and a build needs as much again. [The guide](https://github.com/cobogos/cobogos/blob/main/docs/building.md) says how to build it.
 
 ## How to change something
 
