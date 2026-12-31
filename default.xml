@@ -14,4 +14,8 @@
   </project>
 
   <!-- Each fork goes here, as a remove-project of the LineageOS repository and a project of ours. -->
+
+  <!-- The Action Center, and the app pages of Settings. -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project name="android_frameworks_base" path="frameworks/base" remote="cobogos" revision="refs/heads/cobogos-0.6" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
 </manifest>
