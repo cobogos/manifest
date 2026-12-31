@@ -8,7 +8,10 @@
   <remote name="cobogos" fetch="https://github.com/cobogos" revision="refs/heads/main" />
 
   <project name="cobogos" path="cobogos" remote="cobogos" />
-  <project name="vendor_cobogos" path="vendor/cobogos" remote="cobogos" />
+  <project name="vendor_cobogos" path="vendor/cobogos" remote="cobogos">
+    <!-- Hides the font list of LineageOS from the build. The one in vendor/cobogos has its name. -->
+    <copyfile src="replaced.find-ignore" dest="packages/overlays/Lineage/fonts/etc/.find-ignore" />
+  </project>
 
   <!-- Each fork goes here, as a remove-project of the LineageOS repository and a project of ours. -->
 </manifest>
