@@ -16,7 +16,8 @@ Which repositories make up [CobogOS](https://github.com/cobogos/cobogos), and at
 |---|---|---|
 | `cobogos` | `cobogos/` | The project's own code |
 | `vendor_cobogos` | `vendor/cobogos/` | What turns LineageOS into CobogOS |
-| `android_frameworks_base` | `frameworks/base/` | A fork: the Action Center and the app pages of Settings. Our patches are on the branch `cobogos-0.6`. |
+| `android_frameworks_base` | `frameworks/base/` | A fork: the Action Center, the app pages of Settings, and the battery, clock, and volume. Our patches are on the branch `cobogos-0.6`. |
+| `android_packages_apps_SetupWizard` | `packages/apps/SetupWizard/` | A fork: the welcome page and the choices of first-run setup. Our patches are on the branch `cobogos-0.6`. |
 
 LineageOS is locked to commits so that anyone gets the tree that was tested, and not whatever is newest that day.
 
